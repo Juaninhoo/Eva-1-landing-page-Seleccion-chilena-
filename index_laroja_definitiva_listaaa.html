@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Roja de todos – Selección Chilena de Fútbol</title>
+  <meta name="description" content="Página oficial de fanáticos de La Roja, la Selección Chilena de Fútbol. Pasión, historia y garra chilena.">
+  <!-- Metadatos Open Graph para compartir en redes sociales (buenas prácticas SEO) -->
+  <meta property="og:title" content="La Roja de todos – Selección Chilena de Fútbol">
+  <meta property="og:description" content="Pasión, historia y garra chilena. Conoce las leyendas y los logros de La Roja.">
+  <meta property="og:type" content="website">
+  <!-- Tema para navegadores móviles -->
+  <meta name="theme-color" content="#D0021B">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome para íconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* ============================================
+       VARIABLES CSS3 - Paleta La Roja
+    ============================================ */
+    :root {
+      --rojo:       #D0021B;
+      --rojo-vivo:  #FF0A2B;
+      --rojo-oscuro:#8B0000;
+      --blanco:     #FFFFFF;
+      --negro:      #0D0D0D;
+      --gris-claro: #F5F5F5;
+      --gris-medio: #CCCCCC;
+      --dorado:     #FFD700;
+      --sombra:     rgba(208, 2, 27, 0.4);
+
+      --fuente-titulo: 'Bebas Neue', sans-serif;
+      --fuente-cuerpo: 'Barlow', sans-serif;
+      --radio:      8px;
+      --transicion: all 0.3s ease;
+    }
+
+    /* ============================================
+       RESET & BASE
+    ============================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--fuente-cuerpo);
+      background-color: var(--blanco);
+      color: var(--blanco);
+      overflow-x: hidden;
+    }
+
+    /* ============================================
+       ANIMACIONES
+    ============================================ */
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulsoRojo {
+      0%, 100% { box-shadow: 0 0 0 0 var(--sombra); }
+      50%       { box-shadow: 0 0 20px 8px var(--sombra); }
+    }
+    @keyframes rotar {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes stripeMove {
+      from { background-position: 0 0; }
+      to   { background-position: 60px 0; }
+    }
+    @keyframes escudoPulso {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(208,2,27,0.6)); }
+      50%       { filter: drop-shadow(0 0 20px rgba(255,215,0,0.8)); }
+    }
+    @keyframes contadorUp {
+      from { opacity: 0; transform: scale(0.5); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* ============================================
+       BARRA DE NAVEGACIÓN
+    ============================================ */
+    nav.navbar {
+      background-color: var(--negro);
+      border-bottom: 3px solid var(--rojo);
+      animation: slideDown 0.6s ease forwards;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar-brand {
+      font-family: var(--fuente-titulo);
+      font-size: 1.8rem;
+      color: var(--rojo-vivo) !important;
+      letter-spacing: 2px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .navbar-brand span { color: var(--blanco); }
+
+    /* Escudo en navbar */
+    .navbar-escudo {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      animation: escudoPulso 3s ease-in-out infinite;
+    }
+
+    .nav-link {
+      color: var(--blanco) !important;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: var(--transicion);
+      position: relative;
+      padding-bottom: 4px !important;
+    }
+
+    /* Subrayado animado en links */
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%;
+      width: 0; height: 2px;
+      background: var(--rojo-vivo);
+      transition: var(--transicion);
+      transform: translateX(-50%);
+    }
+    .nav-link:hover::after,
+    .nav-link:focus::after { width: 100%; }
+    .nav-link:hover { color: var(--rojo-vivo) !important; }
+
+    /* ============================================
+       HERO SECTION
+    ============================================ */
+    #inicio {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+
+      background:
+        linear-gradient(135deg, rgba(0,0,0,0.85) 0%, rgba(139,0,0,0.7) 100%),
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 30px,
+          rgba(208,2,27,0.08) 30px,
+          rgba(208,2,27,0.08) 60px
+        ),
+        #0D0D0D;
+    }
+
+    #inicio::before {
+      content: '★';
+      font-size: 500px;
+      color: rgba(208,2,27,0.04);
+      position: absolute;
+      right: -80px; top: -100px;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--rojo);
+      color: var(--blanco);
+      font-family: var(--fuente-titulo);
+      font-size: 0.95rem;
+      letter-spacing: 3px;
+      padding: 6px 18px;
+      border-radius: 2px;
+      margin-bottom: 1.2rem;
+      animation: fadeInUp 0.6s ease 0.2s both;
+    }
+
+    /* Hero título con escudo al lado */
+    .hero-titulo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.7s ease 0.4s both;
+    }
+
+    .hero-titulo {
+      font-family: var(--fuente-titulo);
+      font-size: clamp(3.5rem, 10vw, 7rem);
+      line-height: 0.95;
+      color: var(--blanco);
+    }
+
+    .hero-titulo .rojo { color: var(--rojo-vivo); }
+
+    /* Escudo principal en hero */
+    .escudo-hero {
+      width: clamp(80px, 12vw, 140px);
+      height: auto;
+      object-fit: contain;
+      animation: escudoPulso 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 12px rgba(208,2,27,0.7));
+    }
+
+    .hero-subtitulo {
+      font-size: 1.15rem;
+      color: var(--gris-medio);
+      max-width: 500px;
+      margin: 1.5rem 0 2.5rem;
+      animation: fadeInUp 0.7s ease 0.6s both;
+    }
+
+    .hero-btns { animation: fadeInUp 0.7s ease 0.8s both; }
+
+    /* Botón primario */
+    .btn-roja {
+      background: var(--rojo);
+      color: var(--blanco);
+      font-family: var(--fuente-titulo);
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      padding: 14px 36px;
+      border: 2px solid var(--rojo);
+      border-radius: var(--radio);
+      text-decoration: none;
+      display: inline-block;
+      transition: var(--transicion);
+      animation: pulsoRojo 2.5s infinite;
+    }
+    .btn-roja:hover, .btn-roja:focus {
+      background: var(--rojo-vivo);
+      color: var(--blanco);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px var(--sombra);
+      outline: 3px solid var(--dorado);
+    }
+
+    /* Botón secundario */
+    .btn-outline-roja {
+      background: transparent;
+      color: var(--blanco);
+      font-family: var(--fuente-titulo);
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      padding: 12px 34px;
+      border: 2px solid var(--blanco);
+      border-radius: var(--radio);
+      text-decoration: none;
+      display: inline-block;
+      transition: var(--transicion);
+    }
+    .btn-outline-roja:hover, .btn-outline-roja:focus {
+      background: var(--blanco);
+      color: var(--negro);
+      outline: 3px solid var(--dorado);
+    }
+
+    /* Estadísticas flotantes en hero */
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 4rem;
+      animation: fadeInUp 0.7s ease 1s both;
+    }
+    .hero-stat-item { text-align: center; }
+    .hero-stat-num {
+      font-family: var(--fuente-titulo);
+      font-size: 2.4rem;
+      color: var(--rojo-vivo);
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 0.75rem;
+      color: var(--gris-medio);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Pelota animada */
+    .hero-ball {
+      font-size: 10rem;
+      position: absolute;
+      right: 8%;
+      bottom: 5%;
+      animation: rotar 8s linear infinite;
+      opacity: 0.15;
+      user-select: none;
+    }
+
+    /* ============================================
+       DATOS FRIV / CURIOSIDADES
+    ============================================ */
+    #datos {
+      background: var(--negro);
+      padding: 60px 0;
+      border-top: 1px solid rgba(208,2,27,0.3);
+      border-bottom: 1px solid rgba(208,2,27,0.3);
+    }
+
+    .datos-titulo {
+      font-family: var(--fuente-titulo);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--blanco);
+      letter-spacing: 2px;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .datos-titulo span { color: var(--dorado); }
+
+    .dato-card {
+      background: linear-gradient(145deg, #1a1a1a, #111);
+      border: 1px solid rgba(208,2,27,0.25);
+      border-radius: 12px;
+      padding: 1.6rem 1.2rem;
+      text-align: center;
+      transition: var(--transicion);
+      height: 100%;
+    }
+    .dato-card:hover {
+      border-color: var(--dorado);
+      box-shadow: 0 0 20px rgba(255,215,0,0.15);
+      transform: translateY(-4px);
+    }
+    .dato-emoji {
+      font-size: 2.4rem;
+      display: block;
+      margin-bottom: 0.6rem;
+    }
+    .dato-num {
+      font-family: var(--fuente-titulo);
+      font-size: 2.6rem;
+      color: var(--rojo-vivo);
+      line-height: 1;
+      display: block;
+    }
+    .dato-desc {
+      font-size: 0.85rem;
+      color: var(--gris-medio);
+      margin-top: 0.4rem;
+      line-height: 1.5;
+    }
+
+    /* ============================================
+       SECCIÓN HISTORIA / BENEFICIOS
+    ============================================ */
+    #historia {
+      background: var(--gris-claro);
+      color: var(--negro);
+      padding: 80px 0;
+    }
+
+    .seccion-titulo {
+      font-family: var(--fuente-titulo);
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      letter-spacing: 2px;
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+    .seccion-titulo::after {
+      content: '';
+      display: block;
+      height: 5px;
+      width: 60%;
+      background: var(--rojo);
+      margin-top: 6px;
+      border-radius: 3px;
+    }
+
+    /* Tarjetas de beneficios */
+    .card-roja {
+      background: var(--blanco);
+      border: none;
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      transition: var(--transicion);
+      height: 100%;
+    }
+    .card-roja:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 36px rgba(208,2,27,0.2);
+    }
+    .card-roja .icono {
+      font-size: 2.8rem;
+      color: var(--rojo);
+      margin-bottom: 1rem;
+    }
+    .card-roja h3 {
+      font-family: var(--fuente-titulo);
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      margin-bottom: 0.75rem;
+      color: var(--negro);
+    }
+    .card-roja p { color: #555; font-size: 0.95rem; line-height: 1.6; }
+
+    /* ============================================
+       SECCIÓN JUGADORES DESTACADOS
+    ============================================ */
+    #jugadores {
+      background: var(--negro);
+      padding: 80px 0;
+    }
+
+    .jugador-card {
+      background: linear-gradient(145deg, #1a1a1a, #111);
+      border: 1px solid rgba(208,2,27,0.3);
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: var(--transicion);
+      height: 100%;
+    }
+    .jugador-card:hover {
+      border-color: var(--rojo-vivo);
+      box-shadow: 0 0 24px var(--sombra);
+      transform: translateY(-6px);
+    }
+    .jugador-numero {
+      font-family: var(--fuente-titulo);
+      font-size: 3.5rem;
+      color: var(--rojo);
+      line-height: 1;
+    }
+    .jugador-nombre {
+      font-family: var(--fuente-titulo);
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+      margin: 0.5rem 0 0.25rem;
+    }
+    .jugador-posicion {
+      font-size: 0.8rem;
+      color: var(--gris-medio);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+    .jugador-emoji { font-size: 3.5rem; margin-bottom: 0.75rem; display: block; }
+
+    /* Barra de habilidad */
+    .skill-bar { margin: 0.4rem 0; }
+    .skill-bar label {
+      font-size: 0.75rem;
+      color: var(--gris-medio);
+      display: flex;
+      justify-content: space-between;
+    }
+    .skill-bar .progress {
+      height: 6px;
+      background: #333;
+      border-radius: 3px;
+      margin-top: 3px;
+    }
+    .skill-bar .progress-bar {
+      background: linear-gradient(90deg, var(--rojo), var(--rojo-vivo));
+      border-radius: 3px;
+      transition: width 1.2s ease;
+    }
+
+    /* ============================================
+       GALERÍA DE CAMISETAS
+    ============================================ */
+    #galeria {
+      background: #111;
+      padding: 80px 0;
+    }
+
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .camiseta-card {
+      background: linear-gradient(145deg, #1c1c1c, #141414);
+      border: 1px solid rgba(208,2,27,0.2);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: var(--transicion);
+      cursor: pointer;
+    }
+    .camiseta-card:hover {
+      border-color: var(--rojo-vivo);
+      box-shadow: 0 8px 32px var(--sombra);
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    /* Área visual de la camiseta */
+    .camiseta-visual {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Distintos fondos para cada era */
+    .camiseta-1962  { background: linear-gradient(160deg, #8B0000 0%, #D0021B 100%); }
+    .camiseta-1998  { background: linear-gradient(160deg, #111 0%, #1a1a1a 100%); border-top: 4px solid #D0021B; }
+    .camiseta-2010  { background: linear-gradient(160deg, #D0021B 0%, #FF0A2B 100%); }
+    .camiseta-2015  { background: linear-gradient(160deg, #8B0000 0%, #D0021B 60%, #0D0D0D 100%); }
+    .camiseta-2016  { background: linear-gradient(160deg, #0D0D0D 0%, #1a1a1a 50%, #D0021B 100%); }
+    .camiseta-2024  { background: linear-gradient(160deg, #D0021B 0%, #FF0A2B 50%, #8B0000 100%); }
+
+    .camiseta-svg {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* SVG inline de camiseta */
+    .shirt-svg {
+      width: 90px;
+      height: 90px;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.6));
+    }
+
+    .camiseta-info {
+      padding: 1rem 1.2rem;
+    }
+    .camiseta-año {
+      font-family: var(--fuente-titulo);
+      font-size: 1.6rem;
+      color: var(--dorado);
+      line-height: 1;
+    }
+    .camiseta-nombre {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--blanco);
+      margin: 0.3rem 0 0.2rem;
+    }
+    .camiseta-detalle {
+      font-size: 0.75rem;
+      color: var(--gris-medio);
+      line-height: 1.4;
+    }
+
+    /* ============================================
+       ESTADÍSTICAS DE RENDIMIENTO
+    ============================================ */
+    #estadisticas {
+      background: linear-gradient(180deg, #0a0a0a 0%, #1a0000 100%);
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #estadisticas::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(208,2,27,0.03) 0px,
+        rgba(208,2,27,0.03) 1px,
+        transparent 1px,
+        transparent 40px
+      );
+      pointer-events: none;
+    }
+
+    .stat-jugador-card {
+      background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+      border: 1px solid rgba(208,2,27,0.3);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: var(--transicion);
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+    }
+    .stat-jugador-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--rojo), var(--dorado));
+    }
+    .stat-jugador-card:hover {
+      border-color: var(--dorado);
+      box-shadow: 0 0 30px rgba(255,215,0,0.15);
+      transform: translateY(-5px);
+    }
+
+    .stat-badge {
+      display: inline-block;
+      font-family: var(--fuente-titulo);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+    }
+    .stat-badge.gol    { background: rgba(208,2,27,0.3); color: #ff6b6b; border: 1px solid rgba(208,2,27,0.5); }
+    .stat-badge.asist  { background: rgba(255,215,0,0.15); color: var(--dorado); border: 1px solid rgba(255,215,0,0.4); }
+    .stat-badge.arq    { background: rgba(0,200,100,0.15); color: #4ade80; border: 1px solid rgba(0,200,100,0.4); }
+
+    .stat-avatar {
+      font-size: 4rem;
+      display: block;
+      margin: 0.5rem 0;
+      filter: drop-shadow(0 2px 8px rgba(208,2,27,0.5));
+    }
+
+    .stat-nombre {
+      font-family: var(--fuente-titulo);
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      color: var(--blanco);
+      margin: 0.4rem 0 0.2rem;
+    }
+
+    .stat-numero {
+      font-family: var(--fuente-titulo);
+      font-size: 3.2rem;
+      color: var(--rojo-vivo);
+      line-height: 1;
+      display: block;
+    }
+
+    .stat-label-small {
+      font-size: 0.75rem;
+      color: var(--gris-medio);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 1.2rem;
+    }
+
+    /* Barra de porcentaje circular */
+    .stat-ring-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 1rem 0;
+    }
+
+    .stat-ring {
+      position: relative;
+      width: 80px;
+      height: 80px;
+    }
+    .stat-ring svg {
+      width: 80px;
+      height: 80px;
+      transform: rotate(-90deg);
+    }
+    .stat-ring circle {
+      fill: none;
+      stroke-width: 6;
+      stroke-linecap: round;
+    }
+    .stat-ring .bg-circle { stroke: #2a2a2a; }
+    .stat-ring .fg-circle {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      transition: stroke-dashoffset 1.8s ease;
+    }
+    .stat-ring .fg-circle.rojo  { stroke: var(--rojo-vivo); }
+    .stat-ring .fg-circle.dorado{ stroke: var(--dorado); }
+    .stat-ring .fg-circle.verde { stroke: #4ade80; }
+
+    .stat-ring-label {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--fuente-titulo);
+      font-size: 1rem;
+      color: var(--blanco);
+      text-align: center;
+      line-height: 1;
+    }
+
+    .stat-detalles {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .stat-det-item { text-align: center; }
+    .stat-det-num {
+      font-family: var(--fuente-titulo);
+      font-size: 1.2rem;
+      color: var(--rojo-vivo);
+    }
+    .stat-det-label { font-size: 0.65rem; color: #666; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ============================================
+       SECCIÓN LOGROS / TIMELINE
+    ============================================ */
+    #logros {
+      background: var(--rojo-oscuro);
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+
+      background-image:
+        linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255,255,255,0.04) 0px,
+          rgba(255,255,255,0.04) 30px,
+          transparent 30px,
+          transparent 60px
+        );
+      animation: stripeMove 3s linear infinite;
+    }
+
+    .logro-item {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      background: rgba(0,0,0,0.3);
+      border-left: 4px solid var(--dorado);
+      border-radius: 8px;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1rem;
+      transition: var(--transicion);
+    }
+    .logro-item:hover {
+      background: rgba(0,0,0,0.5);
+      transform: translateX(6px);
+    }
+    .logro-año {
+      font-family: var(--fuente-titulo);
+      font-size: 1.8rem;
+      color: var(--dorado);
+      min-width: 80px;
+    }
+    .logro-descripcion { font-size: 1rem; color: var(--blanco); }
+
+    /* ============================================
+       FORMULARIO DE CONTACTO
+    ============================================ */
+    #contacto {
+      background: #111;
+      padding: 80px 0;
+    }
+
+    .form-roja .form-control,
+    .form-roja .form-select {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      color: var(--blanco);
+      border-radius: var(--radio);
+      padding: 12px 16px;
+      transition: var(--transicion);
+    }
+    .form-roja .form-control:focus,
+    .form-roja .form-select:focus {
+      background: #1f1f1f;
+      border-color: var(--rojo-vivo);
+      box-shadow: 0 0 0 3px var(--sombra);
+      color: var(--blanco);
+      outline: none;
+    }
+    .form-roja label {
+      color: var(--gris-medio);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .form-roja ::placeholder { color: #555; }
+
+    /* ============================================
+       FOOTER
+    ============================================ */
+    footer {
+      background: var(--negro);
+      border-top: 3px solid var(--rojo);
+      padding: 40px 0 20px;
+    }
+    .footer-brand {
+      font-family: var(--fuente-titulo);
+      font-size: 2rem;
+      color: var(--rojo-vivo);
+      letter-spacing: 3px;
+    }
+    .footer-social a {
+      color: var(--gris-medio);
+      font-size: 1.4rem;
+      margin: 0 10px;
+      transition: var(--transicion);
+    }
+    .footer-social a:hover { color: var(--rojo-vivo); transform: scale(1.2); }
+
+    /* ============================================
+       TOAST / ALERTA PERSONALIZADA
+    ============================================ */
+    .toast-roja {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      background: var(--rojo);
+      color: var(--blanco);
+      padding: 1rem 1.5rem;
+      border-radius: var(--radio);
+      font-weight: 600;
+      font-size: 1rem;
+      z-index: 9999;
+      transform: translateX(150%);
+      transition: transform 0.4s ease;
+      box-shadow: 0 8px 24px var(--sombra);
+    }
+    .toast-roja.visible { transform: translateX(0); }
+
+    /* ============================================
+       RESPONSIVO - Media Queries
+    ============================================ */
+    @media (max-width: 768px) {
+      .hero-stats { gap: 1.2rem; }
+      .hero-ball { font-size: 5rem; right: 2%; bottom: 2%; }
+      .hero-btns { display: flex; flex-direction: column; gap: 12px; }
+      .hero-btns a { text-align: center; }
+      .logro-item { flex-direction: column; gap: 0.5rem; }
+      .galeria-grid { grid-template-columns: repeat(2, 1fr); }
+      .escudo-hero { width: 70px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-stats { flex-wrap: wrap; gap: 1rem; }
+      .hero-stat-item { min-width: 80px; }
+      .galeria-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Foco visible para accesibilidad */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--dorado);
+      outline-offset: 3px;
+    }
+
+    /* Texto reescalable - preferencia de movimiento reducido */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Divisor decorativo */
+    .divisor-rojo {
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--rojo), var(--dorado), var(--rojo), transparent);
+      border: none;
+      margin: 0;
+      opacity: 0.6;
+    }
+
+    /* ============================================
+       SKIP LINK — ACCESIBILIDAD WCAG 2.4.1
+       Visualmente oculto, pero visible al recibir
+       foco por teclado (Tab). Crítico para a11y.
+    ============================================ */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      background: var(--dorado);
+      color: var(--negro);
+      font-weight: 700;
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--radio);
+      z-index: 9999;
+      transition: top 0.2s ease;
+      text-decoration: none;
+      font-family: var(--fuente-cuerpo);
+    }
+    .skip-link:focus {
+      top: 1rem;
+      outline: 3px solid var(--rojo);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =============================================
+       SKIP LINK — ACCESIBILIDAD (WCAG 2.4.1)
+       Permite a usuarios de teclado/lector de pantalla
+       saltar directamente al contenido principal.
+  ============================================== -->
+  <a href="#inicio" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- =============================================
+       BARRA DE NAVEGACIÓN
+  ============================================== -->
+  <nav class="navbar navbar-expand-lg" aria-label="Navegación principal">
+    <div class="container">
+
+      <a class="navbar-brand" href="#inicio" aria-label="Inicio La Roja">
+        <!-- Escudo ANFP - Selección Chilena (estilo oficial) -->
+        <svg class="navbar-escudo" viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Forma escudo clásico -->
+          <path d="M4 4 L76 4 L76 68 Q76 95 40 98 Q4 95 4 68 Z" fill="#D0021B"/>
+          <!-- Franja diagonal blanca (característica del escudo Chile) -->
+          <path d="M4 4 L76 4 L76 36 L4 60 Z" fill="#FFFFFF" opacity="0.95"/>
+          <!-- Franja azul encima de la blanca -->
+          <path d="M4 4 L76 4 L76 28 L4 50 Z" fill="#003087" opacity="0.9"/>
+          <!-- Estrella blanca de 5 puntas en zona roja inferior -->
+          <text x="40" y="84" font-family="Georgia,serif" font-size="22" fill="#FFFFFF" text-anchor="middle" font-weight="bold">★</text>
+          <!-- Borde dorado -->
+          <path d="M4 4 L76 4 L76 68 Q76 95 40 98 Q4 95 4 68 Z" fill="none" stroke="#C8A400" stroke-width="2.5"/>
+        </svg>
+        LA <span>ROJA</span>
+      </a>
+
+      <!-- Botón hamburguesa para móvil -->
+      <button
+        class="navbar-toggler border-secondary"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navMenu"
+        aria-controls="navMenu"
+        aria-expanded="false"
+        aria-label="Abrir menú de navegación">
+        <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-2">
+          <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#historia">Historia</a></li>
+          <li class="nav-item"><a class="nav-link" href="#jugadores">Leyendas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#datos">Datos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#logros">Logros</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </nav>
+
+
+  <!-- =============================================
+       SECCIÓN HERO
+  ============================================== -->
+  <header id="inicio" role="banner">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+
+          <span class="hero-badge">⚽ Orgullo Nacional</span>
+
+          <!-- Título con escudo SVG al lado -->
+          <div class="hero-titulo-wrap">
+            <h1 class="hero-titulo">
+              LA <span class="rojo">ROJA</span><br>
+              ES PASIÓN
+            </h1>
+            <!-- Escudo ANFP oficial SVG - hero -->
+            <svg class="escudo-hero" viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg" aria-label="Escudo Selección Chilena de Fútbol" role="img">
+              <defs>
+                <filter id="sombraEscudo">
+                  <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="rgba(0,0,0,0.5)"/>
+                </filter>
+              </defs>
+              <!-- Fondo rojo del escudo -->
+              <path d="M4 4 L76 4 L76 68 Q76 95 40 98 Q4 95 4 68 Z" fill="#D0021B" filter="url(#sombraEscudo)"/>
+              <!-- Franja blanca diagonal -->
+              <path d="M4 4 L76 4 L76 38 L4 62 Z" fill="#FFFFFF"/>
+              <!-- Franja azul sobre blanca -->
+              <path d="M4 4 L76 4 L76 28 L4 50 Z" fill="#003087"/>
+              <!-- Estrella en la parte inferior roja -->
+              <text x="40" y="85" font-family="Georgia,serif" font-size="26" fill="#FFFFFF" text-anchor="middle">★</text>
+              <!-- Borde dorado del escudo -->
+              <path d="M4 4 L76 4 L76 68 Q76 95 40 98 Q4 95 4 68 Z" fill="none" stroke="#C8A400" stroke-width="3"/>
+            </svg>
+          </div>
+
+          <p class="hero-subtitulo">
+            La Selección Chilena de Fútbol representa a todo un país.
+            Garra, corazón y el espíritu indomable del pueblo chileno en cada partido.
+          </p>
+
+          <div class="hero-btns d-flex flex-wrap gap-3">
+            <a href="#historia" class="btn-roja">🔥 Conoce la Historia</a>
+            <a href="#contacto" class="btn-outline-roja">📩 Únete al Fandom</a>
+          </div>
+
+          <!-- Mini estadísticas -->
+          <div class="hero-stats">
+            <div class="hero-stat-item">
+              <div class="hero-stat-num">2</div>
+              <div class="hero-stat-label">Copa América</div>
+            </div>
+            <div class="hero-stat-item">
+              <div class="hero-stat-num">1962</div>
+              <div class="hero-stat-label">3° Mundial</div>
+            </div>
+            <div class="hero-stat-item">
+              <div class="hero-stat-num">1895</div>
+              <div class="hero-stat-label">Fundación</div>
+            </div>
+            <div class="hero-stat-item">
+              <div class="hero-stat-num">100+</div>
+              <div class="hero-stat-label">Años de gloria</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Pelota decorativa -->
+    <div class="hero-ball" aria-hidden="true">⚽</div>
+  </header>
+
+  <!-- =============================================
+       SECCIÓN HISTORIA / BENEFICIOS
+  ============================================== -->
+  <!-- ⬇️ MAIN: elemento semántico que agrupa el contenido principal (WCAG 1.3.1) -->
+  <main id="contenido-principal">
+  <section id="historia" aria-labelledby="titulo-historia">
+    <div class="container">
+
+      <div class="text-center mb-5">
+        <h2 class="seccion-titulo" id="titulo-historia" style="color: var(--negro);">
+          ¿POR QUÉ LA ROJA?
+        </h2>
+        <p style="color: #666; max-width: 600px; margin: 1rem auto;">
+          Tres razones para amar a la selección más apasionada de Sudamérica.
+        </p>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- Beneficio 1 -->
+        <div class="col-md-4">
+          <article class="card-roja">
+            <div class="icono" aria-hidden="true"><i class="fas fa-fire"></i></div>
+            <h3>Garra Chilena</h3>
+            <p>
+              Un estilo de juego intenso, físico y apasionado que hace vibrar
+              a los estadios. La Roja nunca se rinde, siempre lucha hasta el pitazo final.
+            </p>
+          </article>
+        </div>
+
+        <!-- Beneficio 2 -->
+        <div class="col-md-4">
+          <article class="card-roja">
+            <div class="icono" aria-hidden="true"><i class="fas fa-trophy"></i></div>
+            <h3>Historia Ganadora</h3>
+            <p>
+              Dos Copa América consecutivas (2015–2016), un tercer lugar en
+              el Mundial de 1962 y una generación dorada que marcó una era.
+            </p>
+          </article>
+        </div>
+
+        <!-- Beneficio 3 -->
+        <div class="col-md-4">
+          <article class="card-roja">
+            <div class="icono" aria-hidden="true"><i class="fas fa-users"></i></div>
+            <h3>Fanaticada Única</h3>
+            <p>
+              Los hinchas chilenos son conocidos en todo el mundo por su
+              color, su canto y su apoyo incondicional dentro y fuera del estadio.
+            </p>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       SECCIÓN JUGADORES DESTACADOS — LEYENDAS
+  ============================================== -->
+  <section id="jugadores" aria-labelledby="titulo-jugadores">
+    <div class="container">
+
+      <div class="text-center mb-5">
+        <h2 class="seccion-titulo" id="titulo-jugadores">LEYENDAS <span style="color:var(--rojo);">ETERNAS</span></h2>
+        <p style="color: var(--gris-medio); max-width: 560px; margin: 1rem auto;">
+          Jugadores que dejaron su nombre grabado en la historia de La Roja.
+        </p>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- Jugador 1 -->
+        <div class="col-md-4">
+          <article class="jugador-card">
+            <span class="jugador-emoji" aria-hidden="true">🧤</span>
+            <div class="jugador-numero">#1</div>
+            <h3 class="jugador-nombre">Claudio Bravo</h3>
+            <p class="jugador-posicion">Portero — Capitán</p>
+            <div class="skill-bar">
+              <label><span>Reflejos</span><span>95</span></label>
+              <div class="progress"><div class="progress-bar" style="width:95%" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div></div>
+            </div>
+            <div class="skill-bar">
+              <label><span>Liderazgo</span><span>98</span></label>
+              <div class="progress"><div class="progress-bar" style="width:98%" role="progressbar" aria-valuenow="98" aria-valuemin="0" aria-valuemax="100"></div></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Jugador 2 -->
+        <div class="col-md-4">
+          <article class="jugador-card">
+            <span class="jugador-emoji" aria-hidden="true">⚡</span>
+            <div class="jugador-numero">#10</div>
+            <h3 class="jugador-nombre">Alexis Sánchez</h3>
+            <p class="jugador-posicion">Delantero — Histórico</p>
+            <div class="skill-bar">
+              <label><span>Velocidad</span><span>96</span></label>
+              <div class="progress"><div class="progress-bar" style="width:96%" role="progressbar" aria-valuenow="96" aria-valuemin="0" aria-valuemax="100"></div></div>
+            </div>
+            <div class="skill-bar">
+              <label><span>Gol</span><span>92</span></label>
+              <div class="progress"><div class="progress-bar" style="width:92%" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"></div></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Jugador 3 -->
+        <div class="col-md-4">
+          <article class="jugador-card">
+            <span class="jugador-emoji" aria-hidden="true">🎯</span>
+            <div class="jugador-numero">#8</div>
+            <h3 class="jugador-nombre">Arturo Vidal</h3>
+            <p class="jugador-posicion">Mediocampista — El Guerrero</p>
+            <div class="skill-bar">
+              <label><span>Intensidad</span><span>99</span></label>
+              <div class="progress"><div class="progress-bar" style="width:99%" role="progressbar" aria-valuenow="99" aria-valuemin="0" aria-valuemax="100"></div></div>
+            </div>
+            <div class="skill-bar">
+              <label><span>Carácter</span><span>97</span></label>
+              <div class="progress"><div class="progress-bar" style="width:97%" role="progressbar" aria-valuenow="97" aria-valuemin="0" aria-valuemax="100"></div></div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       ESTADÍSTICAS DE RENDIMIENTO
+       (debajo de Leyendas Eternas)
+  ============================================== -->
+  <section id="estadisticas" aria-labelledby="titulo-estadisticas">
+    <div class="container">
+
+      <div class="text-center mb-5">
+        <h2 class="seccion-titulo" id="titulo-estadisticas">TOP <span style="color:var(--dorado);">RENDIMIENTO</span></h2>
+        <p style="color: rgba(255,255,255,0.6); max-width: 540px; margin: 1rem auto;">
+          Los mejores registros históricos de La Roja: goleador, asistidor y mejor arquero.
+        </p>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- Goleador Histórico -->
+        <div class="col-md-4">
+          <article class="stat-jugador-card" id="cardGoleador">
+            <span class="stat-badge gol">⚽ GOLEADOR HISTÓRICO</span>
+            <span class="stat-avatar" aria-hidden="true">⚡</span>
+            <h3 class="stat-nombre">Alexis Sánchez</h3>
+            <p style="color: var(--gris-medio); font-size: 0.75rem; letter-spacing: 1px; text-transform:uppercase; margin-bottom: 0.5rem;">Delantero · #7</p>
+
+            <span class="stat-numero" id="numGoles">51</span>
+            <p class="stat-label-small">Goles con La Roja (máximo histórico)</p>
+
+            <div class="stat-ring-wrap">
+              <div class="stat-ring" aria-label="94% de efectividad en convocatorias">
+                <svg viewBox="0 0 80 80">
+                  <circle class="bg-circle" cx="40" cy="40" r="35"/>
+                  <circle class="fg-circle rojo" id="ringGoles" cx="40" cy="40" r="35"/>
+                </svg>
+                <div class="stat-ring-label">94%</div>
+              </div>
+            </div>
+            <p style="font-size:0.7rem; color:#666; text-align:center;">% convocatorias jugadas</p>
+
+            <div class="stat-detalles">
+              <div class="stat-det-item">
+                <div class="stat-det-num">168</div>
+                <div class="stat-det-label">Partidos</div>
+              </div>
+              <div class="stat-det-item">
+                <div class="stat-det-num">0.30</div>
+                <div class="stat-det-label">Goles/PJ</div>
+              </div>
+              <div class="stat-det-item">
+                <div class="stat-det-num">2006</div>
+                <div class="stat-det-label">Debut</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Asistidor Histórico -->
+        <div class="col-md-4">
+          <article class="stat-jugador-card" id="cardAsistidor">
+            <span class="stat-badge asist">🎯 ASISTIDOR HISTÓRICO</span>
+            <span class="stat-avatar" aria-hidden="true">⚡</span>
+            <h3 class="stat-nombre">Alexis Sánchez</h3>
+            <p style="color: var(--gris-medio); font-size: 0.75rem; letter-spacing: 1px; text-transform:uppercase; margin-bottom: 0.5rem;">Delantero · #7</p>
+
+            <span class="stat-numero" id="numAsist">41</span>
+            <p class="stat-label-small">Asistencias con La Roja (máximo histórico)</p>
+
+            <div class="stat-ring-wrap">
+              <div class="stat-ring" aria-label="88% participación en goles">
+                <svg viewBox="0 0 80 80">
+                  <circle class="bg-circle" cx="40" cy="40" r="35"/>
+                  <circle class="fg-circle dorado" id="ringAsist" cx="40" cy="40" r="35"/>
+                </svg>
+                <div class="stat-ring-label">88%</div>
+              </div>
+            </div>
+            <p style="font-size:0.7rem; color:#666; text-align:center;">% participación en goles del equipo</p>
+
+            <div class="stat-detalles">
+              <div class="stat-det-item">
+                <div class="stat-det-num">168</div>
+                <div class="stat-det-label">Partidos</div>
+              </div>
+              <div class="stat-det-item">
+                <div class="stat-det-num">92</div>
+                <div class="stat-det-label">G+A Total</div>
+              </div>
+              <div class="stat-det-item">
+                <div class="stat-det-num">2</div>
+                <div class="stat-det-label">Copas Amér.</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Mejor Arquero -->
+        <div class="col-md-4">
+          <article class="stat-jugador-card" id="cardArquero">
+            <span class="stat-badge arq">🧤 MEJOR ARQUERO</span>
+            <span class="stat-avatar" aria-hidden="true">🧤</span>
+            <h3 class="stat-nombre">Claudio Bravo</h3>
+            <p style="color: var(--gris-medio); font-size: 0.75rem; letter-spacing: 1px; text-transform:uppercase; margin-bottom: 0.5rem;">Portero · #1 · Capitán</p>
+
+            <span class="stat-numero" id="numPartidos">150</span>
+            <p class="stat-label-small">Partidos con La Roja (3° en historia)</p>
+
+            <div class="stat-ring-wrap">
+              <div class="stat-ring" aria-label="72% partidos al arco en cero">
+                <svg viewBox="0 0 80 80">
+                  <circle class="bg-circle" cx="40" cy="40" r="35"/>
+                  <circle class="fg-circle verde" id="ringArq" cx="40" cy="40" r="35"/>
+                </svg>
+                <div class="stat-ring-label">72%</div>
+              </div>
+            </div>
+            <p style="font-size:0.7rem; color:#666; text-align:center;">% vallas invictas con Chile</p>
+
+            <div class="stat-detalles">
+              <div class="stat-det-item">
+                <div class="stat-det-num">106</div>
+                <div class="stat-det-label">Vallas inv.</div>
+              </div>
+              <div class="stat-det-item">
+                <div class="stat-det-num">2004</div>
+                <div class="stat-det-label">Debut</div>
+              </div>
+              <div class="stat-det-item">
+                <div class="stat-det-num">2</div>
+                <div class="stat-det-label">Copas Amér.</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       DATOS CURIOSOS / FRIV
+  ============================================== -->
+  <section id="datos" aria-labelledby="titulo-datos">
+    <div class="container">
+
+      <div class="text-center mb-5">
+        <h2 class="datos-titulo" id="titulo-datos">DATOS <span>CURIOSOS</span></h2>
+        <p style="color: rgba(255,255,255,0.5); font-size: 0.9rem; margin-top: 0.5rem;">
+          Cifras y hechos verificados que todo hincha de La Roja debe saber
+        </p>
+      </div>
+
+      <div class="row g-3">
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="dato-card">
+            <span class="dato-emoji">🏟️</span>
+            <span class="dato-num">46.190</span>
+            <p class="dato-desc">Capacidad oficial del Estadio Nacional, sede de La Roja desde 1939</p>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="dato-card">
+            <span class="dato-emoji">⚽</span>
+            <span class="dato-num">51</span>
+            <p class="dato-desc">Goles de Alexis Sánchez con La Roja — récord histórico insuperable</p>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="dato-card">
+            <span class="dato-emoji">🎽</span>
+            <span class="dato-num">168</span>
+            <p class="dato-desc">Partidos clase A de Alexis Sánchez con Chile — récord absoluto de presencias</p>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="dato-card">
+            <span class="dato-emoji">🌍</span>
+            <span class="dato-num">9</span>
+            <p class="dato-desc">Mundiales en los que Chile ha participado (1930–2014)</p>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="dato-card">
+            <span class="dato-emoji">🏆</span>
+            <span class="dato-num">2</span>
+            <p class="dato-desc">Copas América conquistadas (2015 y Copa Centenario 2016)</p>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="dato-card">
+            <span class="dato-emoji">🔴</span>
+            <span class="dato-num">1895</span>
+            <p class="dato-desc">Fundación de la FFCh — 2ª federación más antigua de América</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Segunda fila de datos -->
+      <div class="row g-3 mt-1">
+
+        <div class="col-6 col-md-3">
+          <div class="dato-card">
+            <span class="dato-emoji">🧤</span>
+            <span class="dato-num">150</span>
+            <p class="dato-desc">Partidos de Claudio Bravo con Chile — 3° con más presencias en La Roja</p>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="dato-card">
+            <span class="dato-emoji">🎯</span>
+            <span class="dato-num">41</span>
+            <p class="dato-desc">Asistencias de Alexis con La Roja — también lidera este registro</p>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="dato-card">
+            <span class="dato-emoji">🌟</span>
+            <span class="dato-num">#3</span>
+            <p class="dato-desc">Mejor ranking FIFA histórico de Chile (abril–junio 2016), la cima de La Generación Dorada</p>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="dato-card">
+            <span class="dato-emoji">📅</span>
+            <span class="dato-num">1910</span>
+            <p class="dato-desc">Primer partido internacional de Chile ante Argentina — 27 de mayo</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="divisor-rojo">
+
+  <!-- =============================================
+       SECCIÓN LOGROS / TIMELINE
+  ============================================== -->
+  <section id="logros" aria-labelledby="titulo-logros">
+    <div class="container">
+
+      <div class="text-center mb-5">
+        <h2 class="seccion-titulo" id="titulo-logros">NUESTRA <span style="color:var(--dorado);">GLORIA</span></h2>
+        <p style="color: rgba(255,255,255,0.7); max-width: 540px; margin: 1rem auto;">
+          Momentos que hicieron vibrar a todo Chile de norte a sur.
+        </p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+          <div class="logro-item">
+            <span class="logro-año">1962</span>
+            <p class="logro-descripcion">🌍 <strong>Mundial Chile 1962</strong> — 3° lugar ante Yugoslavia.</p>
+          </div>
+
+          <div class="logro-item">
+            <span class="logro-año">1998</span>
+            <p class="logro-descripcion">⚽ <strong>Mundial Francia 1998</strong> — Octavos de final ante Brasil.</p>
+          </div>
+
+          <div class="logro-item">
+            <span class="logro-año">2010</span>
+            <p class="logro-descripcion">🌟 <strong>Mundial Sudáfrica 2010</strong> — Octavos de final ante Brasil.</p>
+          </div>
+
+          <div class="logro-item">
+            <span class="logro-año">2014</span>
+            <p class="logro-descripcion">⚡ <strong>Mundial Brasil 2014</strong> — Octavos de final ante Brasil.</p>
+          </div>
+
+          <div class="logro-item">
+            <span class="logro-año">2015</span>
+            <p class="logro-descripcion">🏆 <strong>Copa América 2015</strong> — Campeones ante Argentina.</p>
+          </div>
+
+          <div class="logro-item">
+            <span class="logro-año">2016</span>
+            <p class="logro-descripcion">🏆 <strong>Copa América Centenario 2016</strong> — Campeones ante Argentina.</p>
+          </div>
+
+          <div class="logro-item">
+            <span class="logro-año">2017</span>
+            <p class="logro-descripcion">🥈 <strong>Copa Confederaciones 2017</strong> — Subcampeones ante Alemania.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       FORMULARIO DE CONTACTO
+  ============================================== -->
+  <section id="contacto" aria-labelledby="titulo-contacto">
+    <div class="container">
+
+      <div class="row justify-content-center">
+        <div class="col-lg-7 text-center mb-5">
+          <h2 class="seccion-titulo" id="titulo-contacto">ÚNETE AL <span style="color:var(--rojo);">FANDOM</span></h2>
+          <p style="color: var(--gris-medio);">
+            Recibe noticias, convocatorias y el calendario de La Roja directo en tu correo.
+          </p>
+        </div>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-6">
+
+          <form id="miFormulario" class="form-roja" novalidate aria-label="Formulario de suscripción">
+
+            <div class="mb-4">
+              <label for="nombre">Nombre completo</label>
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                class="form-control"
+                placeholder="Ej: Pedro Soto"
+                required
+                autocomplete="name">
+            </div>
+
+            <div class="mb-4">
+              <label for="email">Correo electrónico</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-control"
+                placeholder="tucorreo@email.com"
+                required
+                autocomplete="email">
+            </div>
+
+            <div class="mb-4">
+              <label for="region">Región</label>
+              <select id="region" name="region" class="form-select">
+                <option value="">Selecciona tu región</option>
+                <option>Región Metropolitana</option>
+                <option>Valparaíso</option>
+                <option>Biobío</option>
+                <option>La Araucanía</option>
+                <option>Antofagasta</option>
+                <option>Otra región</option>
+              </select>
+            </div>
+
+            <div class="d-grid">
+              <button type="submit" class="btn-roja" style="border: none; cursor: pointer; width: 100%;">
+                🇨🇱 ¡Soy de La Roja!
+              </button>
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </section><!-- /contacto -->
+  </main><!-- /contenido-principal -->
+
+  <!-- =============================================
+       FOOTER
+  ============================================== -->
+  <footer role="contentinfo">
+    <div class="container text-center">
+
+      <p class="footer-brand mb-2">🇨🇱 LA ROJA</p>
+      <p style="color: var(--gris-medio); font-size: 0.9rem; margin-bottom: 1.5rem;">
+        Selección Chilena de Fútbol — Pasión sin límites.
+      </p>
+
+      <!-- Redes sociales decorativas -->
+      <nav class="footer-social mb-3" aria-label="Redes sociales">
+        <a href="#" aria-label="Twitter de La Roja"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" aria-label="Instagram de La Roja"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook de La Roja"><i class="fab fa-facebook"></i></a>
+        <a href="#" aria-label="YouTube de La Roja"><i class="fab fa-youtube"></i></a>
+      </nav>
+
+      <p style="color: #444; font-size: 0.8rem;">
+        &copy; 2026 — Proyecto académico INACAP · Construido con HTML5, CSS3 &amp; Bootstrap 5 · Datos verificados en fuentes oficiales FIFA y ANFP
+      </p>
+
+    </div>
+  </footer>
+
+
+  <!-- =============================================
+       TOAST / NOTIFICACIÓN
+  ============================================== -->
+  <div class="toast-roja" id="toastMensaje" role="status" aria-live="polite"></div>
+
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /* ------------------------------------------
+       Validación del formulario de contacto
+    ------------------------------------------ */
+    document.getElementById('miFormulario')?.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const nombre = document.getElementById('nombre').value.trim();
+      const email  = document.getElementById('email').value.trim();
+      const toast  = document.getElementById('toastMensaje');
+
+      if (nombre && email) {
+        toast.textContent = `✅ ¡Gracias ${nombre}! Te contactaremos pronto.`;
+        toast.classList.add('visible');
+        this.reset();
+      } else {
+        toast.textContent = '❌ Por favor completa nombre y correo.';
+        toast.style.background = '#555';
+        toast.classList.add('visible');
+      }
+
+      setTimeout(() => {
+        toast.classList.remove('visible');
+        toast.style.background = '';
+      }, 3500);
+    });
+
+
+    /* ------------------------------------------
+       Scroll suave para anchors internos
+    ------------------------------------------ */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+
+    /* ------------------------------------------
+       Animación de barras de habilidad al scroll
+    ------------------------------------------ */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('.progress-bar').forEach(bar => {
+            const destino = bar.style.width;
+            bar.style.width = '0%';
+            requestAnimationFrame(() => {
+              setTimeout(() => { bar.style.width = destino; }, 100);
+            });
+          });
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.jugador-card').forEach(card => observer.observe(card));
+
+
+    /* ------------------------------------------
+       Animación de anillos de estadísticas
+    ------------------------------------------ */
+    const circumference = 2 * Math.PI * 35; // r=35 → ~220
+
+    function animateRing(elementId, percentage) {
+      const circle = document.getElementById(elementId);
+      if (!circle) return;
+      const offset = circumference - (percentage / 100) * circumference;
+      circle.style.strokeDasharray = `${circumference}`;
+      circle.style.strokeDashoffset = `${circumference}`;
+      setTimeout(() => {
+        circle.style.strokeDashoffset = offset;
+      }, 300);
+    }
+
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateRing('ringGoles', 94);
+          animateRing('ringAsist', 88);
+          animateRing('ringArq',   72);
+          statsObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    const seccionStats = document.getElementById('estadisticas');
+    if (seccionStats) statsObserver.observe(seccionStats);
+
+
+    /* ------------------------------------------
+       Contador animado de números en estadísticas
+    ------------------------------------------ */
+    function animateCounter(el, target, duration = 1500) {
+      let start = 0;
+      const increment = target / (duration / 16);
+      const timer = setInterval(() => {
+        start += increment;
+        if (start >= target) {
+          el.textContent = target;
+          clearInterval(timer);
+        } else {
+          el.textContent = Math.floor(start);
+        }
+      }, 16);
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(document.getElementById('numGoles'),    51,  1200);
+          animateCounter(document.getElementById('numAsist'),    41,  1000);
+          animateCounter(document.getElementById('numPartidos'), 150, 1500);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    if (seccionStats) counterObserver.observe(seccionStats);
+  </script>
+
+</body>
+</html>
